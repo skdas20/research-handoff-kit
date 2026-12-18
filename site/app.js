@@ -17,10 +17,10 @@ showCredit.addEventListener('change', () => { credit.hidden = !showCredit.checke
 
 function render(records) {
   rows.replaceChildren();
-  for (const {name, status} of records) {
+  for (const {name, status, detail} of records) {
     const row = document.createElement('tr');
     row.insertCell().textContent = name;
-    row.insertCell().textContent = status;
+    row.insertCell().textContent = detail ? `${status} — ${detail}` : status;
     rows.append(row);
   }
   table.hidden = false;

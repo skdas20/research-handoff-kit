@@ -55,6 +55,9 @@ export function compare(expected, actual) {
         name: entry.name,
         status: !current ? 'Missing'
           : current.sha256 === entry.sha256 && current.bytes === entry.bytes ? 'Verified' : 'Changed',
+        ...(current && (current.sha256 !== entry.sha256 || current.bytes !== entry.bytes)
+          ? { detail: `Expected ${entry.bytes} bytes; observed ${current.bytes} bytes.` +
+            (current.bytes === entry.bytes ? ' Contents differ.' : '') } : {}),
       };
     }),
     ...actual.filter((entry) => !expectedNames.has(entry.name))

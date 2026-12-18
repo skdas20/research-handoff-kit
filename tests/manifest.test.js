@@ -28,3 +28,16 @@ test('rejects duplicate file identities', async () => {
   const files = await inventory([file('a','X')]);
   assert.throws(() => parseManifest(JSON.stringify({version:1, algorithm:'SHA-256', files:[...files,...files]})), /duplicate/);
 });
+
+
+test('shows expected and observed bytes for changed files, including equal lengths', () => {
+  const expected = [{ name: 'a', bytes: 2, sha256: 'old' },
+    { name: 'b', bytes: 3, sha256: 'old' }];
+  const actual = [{ name: 'a', bytes: 4, sha256: 'new' },
+    { name: 'b', bytes: 3, sha256: 'new' }];
+  assert.deepEqual(compare(expected, actual), [
+    { name: 'a', status: 'Changed', detail: 'Expected 2 bytes; observed 4 bytes.' },
+    { name: 'b', status: 'Changed',
+      detail: 'Expected 3 bytes; observed 3 bytes. Contents differ.' },
+  ]);
+});
