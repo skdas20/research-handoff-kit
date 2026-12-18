@@ -28,3 +28,15 @@ test('rejects duplicate file identities', async () => {
   const files = await inventory([file('a','X')]);
   assert.throws(() => parseManifest(JSON.stringify({version:1, algorithm:'SHA-256', files:[...files,...files]})), /duplicate/);
 });
+
+
+test('rejects combined file sizes over 50 MiB before reading contents', async () => {
+  let reads = 0;
+  const large = (name, size) => ({
+    name, size, async arrayBuffer() { reads++; return new ArrayBuffer(0); },
+  });
+  await assert.rejects(inventory([large('a', 50 * 1024 * 1024 + 1)]), /50 MiB/);
+  await assert.rejects(inventory([large('a', 25 * 1024 * 1024),
+    large('b', 25 * 1024 * 1024 + 1)]), /50 MiB/);
+  assert.equal(reads, 0);
+});
