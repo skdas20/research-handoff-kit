@@ -4,7 +4,7 @@
 
 Create a SHA-256 manifest of your analysis inputs and verify files before repeating someone else's work.
 
-[Open the live tool](https://skdas20.github.io/research-handoff-kit/) · [Handoff guide](docs/handoff.md)
+[Open the live tool](https://skdas20.github.io/research-handoff-kit/) · [Handoff guide](docs/handoff.md) · [Keyboard QA](docs/keyboard-qa.md)
 
 ## How do I check my first handoff?
 
